@@ -8,13 +8,7 @@ import { BitStrip } from "./components/BitStrip";
 import { site } from "@/site";
 import { about } from "@content/about";
 
-// Temporary, until the API step.
-const projects: Project[] = [
-  { slug: "one", title: "Project one", summary: "Placeholder", bodyHtml: "", isPublic: false },
-  { slug: "two", title: "Project two", summary: "Placeholder", bodyHtml: "", isPublic: false },
-];
-
-export function Landing() {
+export function Landing({ projects }: { projects: Project[] }) {
   return (
     <>
       <Hero />

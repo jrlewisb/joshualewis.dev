@@ -9,10 +9,13 @@ import { ProjectPage } from "./pages/projects/ProjectPage";
 import { matchRoute, type Route } from "./routes";
 import { Backdrop } from "./components/common/Backdrop";
 
-function Page({ route }: { route: Route }) {
+import { parseProjects, urls, type Project } from "@/api/contract";
+import { useApi } from "@/api/useApi";
+
+function Page({ route, projects }: { route: Route; projects: Project[] }) {
   switch (route.page) {
     case "home":
-      return <Landing />;
+      return <Landing projects={projects} />;
     case "admin":
       return <Admin />;
     case "project":
@@ -25,6 +28,7 @@ function Page({ route }: { route: Route }) {
 function App({ initialPath }: { initialPath: string }) {
   const location = useRouterLocation(initialPath);
   usePageTransition(location);
+  const { data: projects = [] } = useApi(urls.projects, parseProjects);
   const route = matchRoute(location.path);
 
   //tabIndex needs to be set to -1 to allow programmatic focus without affecting tab order
@@ -34,7 +38,7 @@ function App({ initialPath }: { initialPath: string }) {
       <Backdrop path={location.path}>
         <Header />
         <main tabIndex={-1}>
-          <Page route={route} />
+          <Page route={route} projects={projects} />
         </main>
       </Backdrop>
     </>

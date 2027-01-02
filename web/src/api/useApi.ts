@@ -1,6 +1,23 @@
+import { useCallback, useEffect, useState } from "react";
+import { request } from "./request";
+
 type Result<T> = { data?: T; error?: unknown };
 
-// TODO: placeholder that never loads anything. Write this in the API step.
-export function useApi<T>(_url: string, _parse: (json: unknown) => T): Result<T> & { reload: () => void } {
-  return { reload: () => {} };
+export function useApi<T>(url: string, parse: (json: unknown) => T) {
+  const [result, setResult] = useState<Result<T>>({});
+  const [loads, setLoads] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    request(url, { signal: controller.signal })
+      .then((json): Result<T> => ({ data: parse(json) }))
+      .catch((error: unknown): Result<T> => ({ error }))
+      .then((next) => {
+        if (!controller.signal.aborted) setResult(next);
+      });
+    return () => controller.abort();
+  }, [url, parse, loads]);
+
+  const reload = useCallback(() => setLoads((count) => count + 1), []);
+  return { ...result, reload };
 }
