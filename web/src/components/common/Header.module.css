@@ -1,0 +1,25 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding: 18px var(--gutter);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.header a {
+  padding: 8px 0;
+  text-decoration: none;
+}
+
+.header a:hover {
+  text-decoration: underline 3px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2.4vw, 34px);
+}

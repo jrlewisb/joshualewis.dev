@@ -1,0 +1,27 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.heading h1 {
+  min-width: 0;
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(52px, 9.4vw, 136px);
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  overflow-wrap: break-word;
+}
+
+.lead {
+  max-width: 34em;
+  margin: 28px 0 40px;
+  font-weight: 600;
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}

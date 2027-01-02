@@ -1,0 +1,8 @@
+.chevrons {
+  flex: none;
+  fill: var(--ink);
+}
+
+.chevrons path:nth-last-child(-n + 2) {
+  fill: var(--accent);
+}

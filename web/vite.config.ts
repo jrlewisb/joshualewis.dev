@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -8,4 +9,11 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  resolve: {
+    // Keep in step with `paths` in tsconfig.app.json.
+    alias: {
+      '@content': fileURLToPath(new URL('./content', import.meta.url)),
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
 })

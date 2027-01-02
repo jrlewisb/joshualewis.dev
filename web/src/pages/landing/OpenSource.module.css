@@ -1,0 +1,46 @@
+.openSource {
+  padding: 0 var(--gutter) 104px;
+}
+
+.openSource h2 {
+  margin: 0 0 24px;
+  font-weight: 800;
+  font-size: clamp(46px, 6.4vw, 92px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  border-top: 4px dotted var(--ink);
+  list-style: none;
+}
+
+.repo {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 4px 24px;
+  padding: 17px 0;
+  border-bottom: 4px dotted var(--ink);
+  text-decoration: none;
+}
+
+.repo:hover {
+  background: var(--accent);
+}
+
+.name {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(23px, 2.2vw, 31px);
+  letter-spacing: -0.06em;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 860px) {
+  .repo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,28 @@
+.status {
+  flex-direction: column;
+  padding: 28px var(--inset) 44px;
+}
+
+.status > div {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+}
+
+.status > div + div {
+  border-top: 1.5px dashed var(--ink);
+}
+
+.status dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  white-space: normal;
+}
+
+/* Values from the API stay on one line, so the card keeps its height when they arrive. */
+.status dd:not(:has(a)) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

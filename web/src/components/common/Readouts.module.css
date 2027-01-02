@@ -1,0 +1,19 @@
+.readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 34px;
+  margin: 0;
+  font: 500 14px/1.6 var(--mono);
+}
+
+.readout {
+  display: flex;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.readout dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

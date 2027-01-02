@@ -1,10 +1,10 @@
-import './App.css'
-import { usePageTransition, useRouterLocation, Link } from './router';
+import { Header } from '@/components/common/Header'
+import { usePageTransition, useRouterLocation } from './router';
 
-import { Admin } from './pages/Admin'
-import { Landing } from './pages/Landing'
-import { NotFound } from './pages/NotFound'
-import { ProjectPage } from './pages/ProjectPage'
+import { Admin } from './pages/admin/Admin'
+import { Landing } from './pages/landing/Landing'
+import { NotFound } from './pages/notFound/NotFound'
+import { ProjectPage } from './pages/projects/ProjectPage'
 
 import { matchRoute, type Route } from './routes'
 
@@ -30,10 +30,7 @@ function App({ initialPath }: { initialPath: string }) {
   //investigate if this can be done in a better manner
   return (
     <>
-      <nav>
-        <Link to="/">Home</Link> <Link to="/projects/test">Project</Link>{' '}
-        <Link to="/admin">Admin</Link> <Link to="/nope">Missing</Link>
-      </nav>
+      <Header/>
       <main tabIndex={-1}>
         <Page route={route} />
       </main>

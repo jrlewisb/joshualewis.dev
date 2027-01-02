@@ -1,0 +1,10 @@
+.stats {
+  gap: 2px 15px;
+}
+
+/* A longer version number is cut off, because wrapping it would move the page. */
+.stats dd {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

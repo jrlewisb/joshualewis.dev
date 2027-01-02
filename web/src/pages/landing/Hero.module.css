@@ -1,0 +1,64 @@
+.hero {
+  --name-size: clamp(76px, 16.4vw, 300px);
+  position: relative;
+  padding: clamp(14px, 1.8vw, 26px) var(--gutter) 92px;
+}
+
+.name {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 0 0 0 -0.045em;
+  font-weight: 800;
+  font-size: var(--name-size);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Pulled up so the last name sits over the top of the art. */
+.art {
+  display: block;
+  width: 100%;
+  height: clamp(350px, 42vw, 610px);
+  margin-top: calc(var(--name-size) * -0.46);
+  cursor: crosshair;
+}
+
+/* "Joshua" is 3.13em wide in this font, so the readouts always start just after it. */
+.side {
+  position: absolute;
+  top: clamp(20px, 2.4vw, 36px);
+  left: calc(var(--gutter) + var(--name-size) * 3.13 + 32px);
+  right: var(--gutter);
+  padding-top: 12px;
+  border-top: 4px dotted var(--ink);
+}
+
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 28px;
+}
+
+.tagline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 14px;
+  padding: 12px 0;
+  border-block: 4px dotted var(--ink);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(16px, 1.6vw, 22px);
+}
+
+@media (max-width: 860px) {
+  .side {
+    position: static;
+    margin-top: 14px;
+  }
+}

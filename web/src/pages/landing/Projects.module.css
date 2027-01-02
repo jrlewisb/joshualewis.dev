@@ -1,0 +1,135 @@
+.projects {
+  padding: 0 var(--gutter) 96px;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-bottom: 58px;
+}
+
+.heading h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(56px, 9.4vw, 136px);
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  align-items: start;
+}
+
+/* The dashed line that each numbered circle sits on. */
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1.5px dashed var(--ink);
+}
+
+.picture {
+  position: relative;
+  grid-row: 1;
+  height: clamp(280px, 25vw, 356px);
+}
+
+/* Four picture positions that repeat, so any number of projects works. */
+.row:nth-child(4n + 1) .picture {
+  grid-column: 3 / 16;
+}
+
+.row:nth-child(4n + 2) .picture {
+  grid-column: 1 / 13;
+}
+
+.row:nth-child(4n + 3) .picture {
+  grid-column: 5 / 17;
+}
+
+.row:nth-child(4n) .picture {
+  grid-column: 2 / 14;
+}
+
+.text {
+  position: relative;
+  grid-row: 1;
+  grid-column: 17 / 25;
+  padding: 0 0 30px 44px;
+}
+
+.number {
+  position: absolute;
+  left: 0;
+  top: -15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 13px/1 var(--mono);
+}
+
+.text h3 {
+  margin: 14px 0 10px;
+  font-weight: 700;
+  font-size: clamp(32px, 3.2vw, 46px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+}
+
+.text h3 a {
+  text-decoration: none;
+}
+
+.text h3 a:hover {
+  text-decoration: underline 3px;
+}
+
+.text p {
+  margin: 0 0 12px;
+}
+
+.text .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding-bottom: 34px;
+  }
+
+  .row::before,
+  .number {
+    display: none;
+  }
+
+  .text {
+    padding: 0;
+  }
+}

@@ -1,0 +1,94 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-weight: 600;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form :is(input, textarea, button) {
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+}
+
+/* The cut corners would clip a ring drawn outside, so draw it inside. */
+.form :is(input, textarea, button):focus-visible {
+  outline-offset: -6px;
+}
+
+.form :is(input, textarea) {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--field);
+  color: var(--panel-ink);
+  font-weight: 400;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form button {
+  --focus: var(--field);
+  align-self: flex-start;
+  padding: 15px 32px;
+  background: var(--panel-ink);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: #3b3b3b;
+}
+
+.status {
+  margin: 0;
+}
+
+/* Cancels the form's gap. Hiding it instead would stop screen readers announcing the message. */
+.status:empty {
+  margin-top: -14px;
+}
+
+/* Space around a form that has a folder to itself. */
+.inFolder {
+  padding: 48px var(--inset) 60px;
+}
+
+.form .check {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.form .check input {
+  width: 22px;
+  height: 22px;
+  clip-path: none;
+  accent-color: var(--ink);
+}
+
+.form .check input:focus-visible {
+  outline-offset: 3px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

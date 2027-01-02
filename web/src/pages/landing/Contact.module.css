@@ -1,0 +1,44 @@
+.contact {
+  padding: 0 var(--gutter) 48px;
+}
+
+.band {
+  display: block;
+  width: 100%;
+  height: 112px;
+  margin-top: 22px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 36px 64px;
+  padding: 34px var(--inset) 60px;
+}
+
+.email {
+  font-weight: 800;
+  font-size: clamp(29px, 4.2vw, 62px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-decoration-thickness: 0.05em;
+  overflow-wrap: anywhere;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 26px 0 0;
+}
+
+.links a {
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

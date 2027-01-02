@@ -1,0 +1,14 @@
+.strip {
+  padding-bottom: 100px;
+}
+
+.readouts {
+  justify-content: space-between;
+  padding: 0 var(--gutter) 12px;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 112px;
+}
