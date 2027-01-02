@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Header } from "@/components/common/Header";
 import { usePageTransition, useRouterLocation } from "./router";
 
@@ -6,6 +7,7 @@ import { Landing } from "./pages/landing/Landing";
 import { NotFound } from "./pages/notFound/NotFound";
 import { ProjectPage } from "./pages/projects/ProjectPage";
 
+import { pageMeta } from "./pageMeta";
 import { matchRoute, type Route } from "./routes";
 import { Backdrop } from "./components/common/Backdrop";
 
@@ -39,6 +41,11 @@ function App({ initialPath }: { initialPath: string }) {
   usePageTransition(location);
   const { data: projects = savedProjects, reload } = useApi(urls.projects, parseProjects);
   const route = matchRoute(location.path, projects);
+  const { title } = pageMeta(route);
+
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
 
   //tabIndex needs to be set to -1 to allow programmatic focus without affecting tab order
   //investigate if this can be done in a better manner
