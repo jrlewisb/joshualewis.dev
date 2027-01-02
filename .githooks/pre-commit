@@ -1,7 +1,7 @@
 #!/bin/sh
-# If a commit touches web/ and anything in it is unformatted, formats it and stops the
-# commit, so you can look over the changes and stage them.
 # `npm install` in web/ turns this on, through the "prepare" script in web/package.json.
+git diff --cached --quiet -- .github || .github/check-pinned-actions.sh || exit 1
+
 cd web || exit 1
 git diff --cached --quiet -- . && exit 0
 npm run --silent format:check && exit 0

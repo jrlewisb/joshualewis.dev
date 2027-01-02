@@ -1,0 +1,18 @@
+name: joshualewisdev
+
+services:
+  web:
+    image: ghcr.io/jrlewisb/joshualewis.dev:${TAG:?Set TAG in .env to a commit ID}
+    restart: unless-stopped
+    environment:
+      # A real domain turns HTTPS on. See web/Caddyfile.
+      SITE_ADDRESS: joshualewis.dev
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certificates:/data
+
+volumes:
+  certificates:
+    name: joshualewisdev_certificates

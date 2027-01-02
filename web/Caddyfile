@@ -1,0 +1,32 @@
+# Serves the built site over plain HTTP, or over HTTPS when SITE_ADDRESS is a real domain.
+{
+	admin off
+}
+
+{$SITE_ADDRESS::80} {
+	root /srv
+
+	# Asset file names change with their content, so browsers can keep them forever.
+	@asset {
+		path /assets/*
+		file
+	}
+	header @asset Cache-Control "public, max-age=31536000, immutable"
+	# The ? means "unless it is already set".
+	header ?Cache-Control no-cache
+
+	# Each page is a folder with an index.html, and works with or without a trailing slash.
+	try_files {path} {path}/index.html
+	# The Dockerfile makes a .gz copy of each text file, so nothing is compressed per request.
+	file_server {
+		precompressed gzip
+	}
+
+	handle_errors 404 {
+		header Cache-Control no-cache
+		rewrite /404.html
+		file_server {
+			precompressed gzip
+		}
+	}
+}

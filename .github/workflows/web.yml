@@ -1,0 +1,58 @@
+name: web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# What GitHub's own token may do. Jobs that need more ask for it themselves.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - run: ../.github/check-pinned-actions.sh
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run build
+
+  # Packages from npm only run inside `docker build` here, which can't see the token.
+  image:
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/jrlewisb/joshualewis.dev:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        run: >
+          docker build --pull --tag "$IMAGE"
+          --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" web
+      - name: Test
+        run: |
+          docker run --detach --publish 8080:80 "$IMAGE"
+          sh web/scripts/smoke-test.sh http://localhost:8080
+      - name: Publish
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"

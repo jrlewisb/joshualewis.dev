@@ -5,8 +5,8 @@ import { dirname, join } from "node:path";
 type Page = { file: string; head: string; body: string };
 
 const root = join(import.meta.dirname, "..");
-const { pages }: { pages: Page[] } = await import(join(root, "dist-ssr/entry-server.js"));
-const template = await readFile(join(root, "dist/index.html"), "utf8");
+const { pages }: { pages: Page[] } = await import(join(root, "build/server/entry-server.js"));
+const template = await readFile(join(root, "build/client/index.html"), "utf8");
 
 function fill(html: string, slot: string, content: string): string {
   if (!html.includes(slot)) throw new Error(`index.html has no ${slot}`);
@@ -17,8 +17,8 @@ function fill(html: string, slot: string, content: string): string {
 for (const { file, head, body } of pages) {
   const withHead = fill(template, "<title>Joshua Lewis</title>", head);
   const html = fill(withHead, '<div id="root"></div>', `<div id="root">${body}</div>`);
-  const path = join(root, "dist", file);
+  const path = join(root, "build/client", file);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, html);
-  console.log(`prerendered ${join("dist", file)}`);
+  console.log(`prerendered ${join("build/client", file)}`);
 }

@@ -10,6 +10,8 @@ export default defineConfig({
     apply: "serve",
   },
   plugins: [react(), mockApi()],
+  // build/client is the finished site. build/server is only used to prerender it.
+  build: { outDir: "build/client" },
   resolve: {
     // Keep in step with `paths` in tsconfig.app.json.
     alias: {
