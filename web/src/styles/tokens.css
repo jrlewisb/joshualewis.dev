@@ -1,0 +1,15 @@
+/** Disclaimer: Designs and Styles are implemented by AI tools with human direction */
+:root {
+  --ink: #151515;
+  --panel-ink: #161616;
+  --paper: #f1f1f0;
+  --panel: #dededc;
+  --field: #fafaf9;
+  --accent: #eb6f2d;
+  --focus: #c94f10; /* a darker accent, so the ring has 3:1 contrast on paper and panel */
+
+  --sans: 'Inter Tight', Helvetica, Arial, sans-serif;
+  --mono: 'JetBrains Mono', Menlo, monospace;
+
+  --gutter: clamp(16px, 2.8vw, 40px);
+}
