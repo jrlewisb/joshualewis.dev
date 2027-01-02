@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { urls, type AdminProject } from '@/api/contract'
 import styles from './AdminList.module.css'
-import { DeleteButton } from './DeleteButton'
-import { ProjectEditor } from './ProjectEditor'
+import { DeleteButton } from '../DeleteButton'
+import { ProjectEditor } from '../ProjectEditor'
 
 export function ProjectList({ projects, onChange }: { projects: AdminProject[]; onChange: () => void }) {
   const [editing, setEditing] = useState<AdminProject | 'new' | null>(null)

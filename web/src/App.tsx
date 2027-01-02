@@ -7,6 +7,7 @@ import { NotFound } from './pages/notFound/NotFound'
 import { ProjectPage } from './pages/projects/ProjectPage'
 
 import { matchRoute, type Route } from './routes'
+import { Backdrop } from './components/common/Backdrop';
 
 function Page({ route }: { route: Route }) {
     switch (route.page) {
@@ -29,11 +30,13 @@ function App({ initialPath }: { initialPath: string }) {
   //tabIndex needs to be set to -1 to allow programmatic focus without affecting tab order
   //investigate if this can be done in a better manner
   return (
-    <>
-      <Header/>
-      <main tabIndex={-1}>
-        <Page route={route} />
-      </main>
+      <>
+        <Backdrop path={location.path}>
+            <Header/>
+            <main tabIndex={-1}>
+                <Page route={route} />
+            </main>
+        </Backdrop>
     </>
   )
 }

@@ -1,7 +1,7 @@
 import { parseMessages, urls } from '@/api/contract'
 import { useApi } from '@/api/useApi'
 import styles from './AdminList.module.css'
-import { DeleteButton } from './DeleteButton'
+import { DeleteButton } from '../DeleteButton'
 
 const dateTime = new Intl.DateTimeFormat('en-AU', { dateStyle: 'medium', timeStyle: 'short' })
 

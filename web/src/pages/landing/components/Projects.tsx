@@ -4,7 +4,7 @@ import { Link } from '@/router'
 import { Artwork } from '@/components/common/Artwork'
 import { Chevrons } from '@/components/common/Chevrons'
 import styles from './Projects.module.css'
-import { ProjectStats } from './ProjectStats'
+import { ProjectStats } from '@/pages/landing/components/ProjectStats'
 import { Readout, Readouts } from '@/components/common/Readouts'
 import { writeReadout } from '@/components/common/writeReadout'
 
