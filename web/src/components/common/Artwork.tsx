@@ -1,25 +1,25 @@
-import { useCallback, useRef } from 'react'
-import { artworkBackground, drawArtwork } from '@/canvas/signals'
-import { useAnimation } from '@/canvas/useAnimation'
-import styles from './Artwork.module.css'
+import { useCallback, useRef } from "react";
+import { artworkBackground, drawArtwork } from "@/canvas/signals";
+import { useAnimation } from "@/canvas/useAnimation";
+import styles from "./Artwork.module.css";
 
 type ArtworkProps = {
-  index: number
-  playing: boolean
+  index: number;
+  playing: boolean;
   // Must keep the same identity between renders. Called after every drawing.
-  onDraw?: (squares: number) => void
-}
+  onDraw?: (squares: number) => void;
+};
 
 export function Artwork({ index, playing, onDraw }: ArtworkProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const draw = useCallback(
     (canvas: HTMLCanvasElement, time: number) => {
-      const squares = drawArtwork(canvas, index, time)
-      onDraw?.(squares)
+      const squares = drawArtwork(canvas, index, time);
+      onDraw?.(squares);
     },
     [index, onDraw],
-  )
-  useAnimation(canvasRef, draw, playing)
+  );
+  useAnimation(canvasRef, draw, playing);
 
   return (
     <canvas
@@ -28,5 +28,5 @@ export function Artwork({ index, playing, onDraw }: ArtworkProps) {
       className={styles.artwork}
       style={{ background: artworkBackground(index) }}
     />
-  )
+  );
 }

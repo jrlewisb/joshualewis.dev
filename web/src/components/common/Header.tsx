@@ -1,6 +1,6 @@
-import { Link } from '@/router'
-import { site } from '@/site'
-import styles from './Header.module.css'
+import { Link } from "@/router";
+import { site } from "@/site";
+import styles from "./Header.module.css";
 
 export function Header() {
   return (
@@ -13,5 +13,5 @@ export function Header() {
         <Link to="/#contact">Contact me</Link>
       </nav>
     </header>
-  )
+  );
 }

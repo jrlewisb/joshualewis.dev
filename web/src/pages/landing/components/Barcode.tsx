@@ -1,8 +1,8 @@
-import { BAR_PITCH, barcodePath, toBits } from '@/canvas/bits'
-import styles from './Barcode.module.css'
+import { BAR_PITCH, barcodePath, toBits } from "@/canvas/bits";
+import styles from "./Barcode.module.css";
 
 export function Barcode({ text, height }: { text: string; height: number }) {
-  const bits = toBits(text)
+  const bits = toBits(text);
   return (
     <svg
       aria-hidden="true"
@@ -13,5 +13,5 @@ export function Barcode({ text, height }: { text: string; height: number }) {
     >
       <path d={barcodePath(bits, height)} />
     </svg>
-  )
+  );
 }

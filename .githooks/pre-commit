@@ -1,0 +1,14 @@
+#!/bin/sh
+# If a commit touches web/ and anything in it is unformatted, formats it and stops the
+# commit, so you can look over the changes and stage them.
+# `npm install` in web/ turns this on, through the "prepare" script in web/package.json.
+cd web || exit 1
+git diff --cached --quiet -- . && exit 0
+npm run --silent format:check && exit 0
+
+if npm run --silent format; then
+  echo "Not committed: web/ was unformatted, and is now fixed. Stage the changes and commit again." >&2
+else
+  echo "Not committed: oxfmt couldn't format web/. See the error above." >&2
+fi
+exit 1

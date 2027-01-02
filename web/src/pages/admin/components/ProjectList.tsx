@@ -1,24 +1,24 @@
-import { useState } from 'react'
-import { urls, type AdminProject } from '@/api/contract'
-import styles from './AdminList.module.css'
-import { DeleteButton } from '../DeleteButton'
-import { ProjectEditor } from '../ProjectEditor'
+import { useState } from "react";
+import { urls, type AdminProject } from "@/api/contract";
+import styles from "./AdminList.module.css";
+import { DeleteButton } from "../DeleteButton";
+import { ProjectEditor } from "../ProjectEditor";
 
 export function ProjectList({ projects, onChange }: { projects: AdminProject[]; onChange: () => void }) {
-  const [editing, setEditing] = useState<AdminProject | 'new' | null>(null)
+  const [editing, setEditing] = useState<AdminProject | "new" | null>(null);
 
   if (editing) {
     return (
       <ProjectEditor
-        project={editing === 'new' ? null : editing}
+        project={editing === "new" ? null : editing}
         nextOrder={Math.max(0, ...projects.map(({ order }) => order)) + 1}
         onCancel={() => setEditing(null)}
         onSaved={() => {
-          setEditing(null)
-          onChange()
+          setEditing(null);
+          onChange();
         }}
       />
-    )
+    );
   }
 
   return (
@@ -37,9 +37,9 @@ export function ProjectList({ projects, onChange }: { projects: AdminProject[]; 
           </li>
         ))}
       </ul>
-      <button type="button" onClick={() => setEditing('new')}>
+      <button type="button" onClick={() => setEditing("new")}>
         Add a project
       </button>
     </section>
-  )
+  );
 }

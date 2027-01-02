@@ -1,6 +1,6 @@
-import styles from './Chevrons.module.css'
+import styles from "./Chevrons.module.css";
 
-const shape = 'h8l10 11l-10 11h-8l10 -11z'
+const shape = "h8l10 11l-10 11h-8l10 -11z";
 
 export function Chevrons() {
   return (
@@ -9,5 +9,5 @@ export function Chevrons() {
         <path key={x} d={`M${x} 0${shape}`} />
       ))}
     </svg>
-  )
+  );
 }

@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react'
-import styles from './Folder.module.css'
+import type { ReactNode } from "react";
+import styles from "./Folder.module.css";
 
 type FolderProps = {
-  title: string
-  tab: 'left' | 'right'
-  color: 'grey' | 'orange'
-  children: ReactNode
-}
+  title: string;
+  tab: "left" | "right";
+  color: "grey" | "orange";
+  children: ReactNode;
+};
 
 export function Folder({ title, tab, color, children }: FolderProps) {
   return (
@@ -16,5 +16,5 @@ export function Folder({ title, tab, color, children }: FolderProps) {
         {children}
       </div>
     </div>
-  )
+  );
 }

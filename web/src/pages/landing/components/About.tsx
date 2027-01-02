@@ -1,14 +1,16 @@
-import { about } from '@content/about'
-import { site } from '@/site'
-import styles from './About.module.css'
-import { Barcode } from './Barcode'
-import { Folder } from '@/components/common/Folder'
+import { about } from "@content/about";
+import { site } from "@/site";
+import styles from "./About.module.css";
+import { Barcode } from "./Barcode";
+import { Folder } from "@/components/common/Folder";
 
 export function About() {
   return (
     <section id="about" className={styles.about}>
       <div className={styles.picture}>
-        <div data-solid className={styles.photo}>Photo placeholder</div>
+        <div data-solid className={styles.photo}>
+          Photo placeholder
+        </div>
         <Barcode text={site.name} height={74} />
       </div>
       <Folder title="About me" tab="right" color="grey">
@@ -23,5 +25,5 @@ export function About() {
         </div>
       </Folder>
     </section>
-  )
+  );
 }

@@ -2,11 +2,11 @@
   position: relative;
   overflow: clip;
   min-height: 100vh;
-  background: var(--paper) url('./grid.svg');
+  background: var(--paper) url("./grid.svg");
 }
 
 @media (max-width: 859px) {
   .page {
-    background-image: url('./grid-small.svg');
+    background-image: url("./grid-small.svg");
   }
 }

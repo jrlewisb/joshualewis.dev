@@ -35,7 +35,7 @@
 
 /* The dashed line that each numbered circle sits on. */
 .row::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0 0 auto;
   border-top: 1.5px dashed var(--ink);

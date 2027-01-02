@@ -1,11 +1,11 @@
-import type { Project } from '@/api/contract'
-import { REDACTED, statText } from '@/statText'
-import { Folder } from '@/components/common/Folder'
-import styles from './ProjectStatus.module.css'
-import { Readout, Readouts } from '@/components/common/Readouts'
+import type { Project } from "@/api/contract";
+import { REDACTED, statText } from "@/statText";
+import { Folder } from "@/components/common/Folder";
+import styles from "./ProjectStatus.module.css";
+import { Readout, Readouts } from "@/components/common/Readouts";
 
 export function ProjectStatus({ project }: { project: Project }) {
-  const text = statText(project)
+  const text = statText(project);
   return (
     <Folder title="Status" tab="left" color="grey">
       <Readouts className={styles.status}>
@@ -16,8 +16,10 @@ export function ProjectStatus({ project }: { project: Project }) {
         <Readout label="Stars">{text.stars}</Readout>
         <Readout label="Forks">{text.forks}</Readout>
         <Readout label="Last synced">{text.synced}</Readout>
-        <Readout label="Version" hidden={text.version === null}>{text.version}</Readout>
+        <Readout label="Version" hidden={text.version === null}>
+          {text.version}
+        </Readout>
       </Readouts>
     </Folder>
-  )
+  );
 }

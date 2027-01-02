@@ -15,14 +15,7 @@
   border: 0;
   border-radius: 0;
   font: inherit;
-  clip-path: polygon(
-    0 0,
-    calc(100% - 16px) 0,
-    100% 16px,
-    100% 100%,
-    16px 100%,
-    0 calc(100% - 16px)
-  );
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
 }
 
 /* The cut corners would clip a ring drawn outside, so draw it inside. */

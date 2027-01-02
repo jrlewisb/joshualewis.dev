@@ -1,17 +1,17 @@
 /** Disclaimer: Designs and Styles are implemented by AI tools with human direction */
 /* Licences: public/font-licences.txt */
 @font-face {
-  font-family: 'Inter Tight';
+  font-family: "Inter Tight";
   font-weight: 400 800;
   font-display: swap;
-  src: url('./fonts/inter-tight-latin.woff2') format('woff2');
+  src: url("./fonts/inter-tight-latin.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: "JetBrains Mono";
   font-weight: 400 700;
   font-display: swap;
-  src: url('./fonts/jetbrains-mono-latin.woff2') format('woff2');
+  src: url("./fonts/jetbrains-mono-latin.woff2") format("woff2");
 }
 
 /* Global */

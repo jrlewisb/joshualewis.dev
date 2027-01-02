@@ -1,35 +1,35 @@
-import { useState, type FormEvent } from 'react'
-import { urls, type AdminProject, type ProjectInput } from '@/api/contract'
-import { ApiError, request } from '@/api/request'
-import { Folder } from '@/components/common/Folder'
-import styles from '@/components/common/Form.module.css'
+import { useState, type FormEvent } from "react";
+import { urls, type AdminProject, type ProjectInput } from "@/api/contract";
+import { ApiError, request } from "@/api/request";
+import { Folder } from "@/components/common/Folder";
+import styles from "@/components/common/Form.module.css";
 
 type ProjectEditorProps = {
-  project: AdminProject | null // null adds a new one
-  nextOrder: number
-  onSaved: () => void
-  onCancel: () => void
-}
+  project: AdminProject | null; // null adds a new one
+  nextOrder: number;
+  onSaved: () => void;
+  onCancel: () => void;
+};
 
 export function ProjectEditor({ project, nextOrder, onSaved, onCancel }: ProjectEditorProps) {
-  const [problem, setProblem] = useState('')
+  const [problem, setProblem] = useState("");
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setProblem('')
+    e.preventDefault();
+    setProblem("");
     try {
       await request(project ? `${urls.adminProjects}/${project.id}` : urls.adminProjects, {
-        method: project ? 'PUT' : 'POST',
+        method: project ? "PUT" : "POST",
         body: readInput(e.currentTarget),
-      })
-      onSaved()
+      });
+      onSaved();
     } catch (error) {
-      setProblem(describe(error))
+      setProblem(describe(error));
     }
-  }
+  };
 
   return (
-    <Folder title={project ? 'Edit project' : 'New project'} tab="left" color="orange">
+    <Folder title={project ? "Edit project" : "New project"} tab="left" color="orange">
       <form className={`${styles.form} ${styles.inFolder}`} onSubmit={onSubmit}>
         <label>
           Title
@@ -49,7 +49,13 @@ export function ProjectEditor({ project, nextOrder, onSaved, onCancel }: Project
         </label>
         <label>
           Repo address, needed if public
-          <input type="url" name="repo" pattern="https://.+" title="Starts with https://" defaultValue={project?.repo ?? ''} />
+          <input
+            type="url"
+            name="repo"
+            pattern="https://.+"
+            title="Starts with https://"
+            defaultValue={project?.repo ?? ""}
+          />
         </label>
         <label>
           Position on the landing page
@@ -70,25 +76,25 @@ export function ProjectEditor({ project, nextOrder, onSaved, onCancel }: Project
         </p>
       </form>
     </Folder>
-  )
+  );
 }
 
 function readInput(form: HTMLFormElement): ProjectInput {
-  const data = new FormData(form)
-  const text = (name: string) => String(data.get(name)).trim()
+  const data = new FormData(form);
+  const text = (name: string) => String(data.get(name)).trim();
   return {
-    title: text('title'),
-    slug: text('slug'),
-    summary: text('summary'),
-    body: text('body'),
-    repo: text('repo') || null,
-    order: Number(text('order')),
-    isPublic: data.has('isPublic'),
-  }
+    title: text("title"),
+    slug: text("slug"),
+    summary: text("summary"),
+    body: text("body"),
+    repo: text("repo") || null,
+    order: Number(text("order")),
+    isPublic: data.has("isPublic"),
+  };
 }
 
 function describe(error: unknown): string {
-  if (!(error instanceof ApiError)) return 'Couldn’t confirm that this was saved.'
-  if (error.status === 401) return 'Not saved. Your login ended: log in again in another tab, then save here.'
-  return ['Not saved.', ...error.problems].join(' ')
+  if (!(error instanceof ApiError)) return "Couldn’t confirm that this was saved.";
+  if (error.status === 401) return "Not saved. Your login ended: log in again in another tab, then save here.";
+  return ["Not saved.", ...error.problems].join(" ");
 }

@@ -1,14 +1,14 @@
-import { useRef } from 'react'
-import { drawBand } from '@/canvas/signals'
-import { useAnimation } from '@/canvas/useAnimation'
-import { site } from '@/site'
-import styles from './Contact.module.css'
-import { ContactForm } from './ContactForm'
-import { Folder } from '@/components/common/Folder'
+import { useRef } from "react";
+import { drawBand } from "@/canvas/signals";
+import { useAnimation } from "@/canvas/useAnimation";
+import { site } from "@/site";
+import styles from "./Contact.module.css";
+import { ContactForm } from "./ContactForm";
+import { Folder } from "@/components/common/Folder";
 
 export function Contact() {
-  const bandRef = useRef<HTMLCanvasElement>(null)
-  useAnimation(bandRef, drawBand, false)
+  const bandRef = useRef<HTMLCanvasElement>(null);
+  useAnimation(bandRef, drawBand, false);
 
   return (
     <section id="contact" className={styles.contact}>
@@ -29,5 +29,5 @@ export function Contact() {
         </div>
       </Folder>
     </section>
-  )
+  );
 }

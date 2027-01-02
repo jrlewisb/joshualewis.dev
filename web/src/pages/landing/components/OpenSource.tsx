@@ -1,6 +1,6 @@
-import { openSource } from '@content/open-source'
-import { Barcode } from './Barcode'
-import styles from './OpenSource.module.css'
+import { openSource } from "@content/open-source";
+import { Barcode } from "./Barcode";
+import styles from "./OpenSource.module.css";
 
 export function OpenSource() {
   return (
@@ -18,5 +18,5 @@ export function OpenSource() {
         ))}
       </ul>
     </section>
-  )
+  );
 }

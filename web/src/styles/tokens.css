@@ -8,8 +8,8 @@
   --accent: #eb6f2d;
   --focus: #c94f10; /* a darker accent, so the ring has 3:1 contrast on paper and panel */
 
-  --sans: 'Inter Tight', Helvetica, Arial, sans-serif;
-  --mono: 'JetBrains Mono', Menlo, monospace;
+  --sans: "Inter Tight", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", Menlo, monospace;
 
   --gutter: clamp(16px, 2.8vw, 40px);
 }

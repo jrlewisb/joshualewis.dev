@@ -1,16 +1,16 @@
-import { parseMessages, urls } from '@/api/contract'
-import { useApi } from '@/api/useApi'
-import styles from './AdminList.module.css'
-import { DeleteButton } from '../DeleteButton'
+import { parseMessages, urls } from "@/api/contract";
+import { useApi } from "@/api/useApi";
+import styles from "./AdminList.module.css";
+import { DeleteButton } from "../DeleteButton";
 
-const dateTime = new Intl.DateTimeFormat('en-AU', { dateStyle: 'medium', timeStyle: 'short' })
+const dateTime = new Intl.DateTimeFormat("en-AU", { dateStyle: "medium", timeStyle: "short" });
 
 export function MessageList() {
-  const { data: messages, error, reload } = useApi(urls.adminMessages, parseMessages)
+  const { data: messages, error, reload } = useApi(urls.adminMessages, parseMessages);
   return (
     <section className={styles.section}>
       <h2>Messages</h2>
-      {!messages && <p>{error ? 'Couldn’t load messages.' : 'Loading…'}</p>}
+      {!messages && <p>{error ? "Couldn’t load messages." : "Loading…"}</p>}
       {messages?.length === 0 && <p>No messages.</p>}
       <ul className={styles.list}>
         {messages?.map(({ id, email, message, receivedAt }) => (
@@ -29,5 +29,5 @@ export function MessageList() {
         ))}
       </ul>
     </section>
-  )
+  );
 }
