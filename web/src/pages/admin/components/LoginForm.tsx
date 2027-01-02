@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { urls } from "@/api/contract";
 import { ApiError, request } from "@/api/request";
 import { Folder } from "@/components/common/Folder";
@@ -12,7 +12,7 @@ const reasons: Record<number, string> = {
 export function LoginForm({ onLogin }: { onLogin: () => void }) {
   const [problem, setProblem] = useState("");
 
-  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const password = new FormData(e.currentTarget).get("password");
     setProblem("");

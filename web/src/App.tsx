@@ -10,16 +10,25 @@ import { matchRoute, type Route } from "./routes";
 import { Backdrop } from "./components/common/Backdrop";
 
 import { parseProjects, urls, type Project } from "@/api/contract";
+import { savedProjects } from "@/projects";
 import { useApi } from "@/api/useApi";
 
-function Page({ route, projects }: { route: Route; projects: Project[] }) {
+function Page({
+  route,
+  projects,
+  onProjectsChange,
+}: {
+  route: Route;
+  projects: Project[];
+  onProjectsChange: () => void;
+}) {
   switch (route.page) {
     case "home":
       return <Landing projects={projects} />;
     case "admin":
-      return <Admin />;
+      return <Admin onProjectsChange={onProjectsChange} />;
     case "project":
-      return <ProjectPage />;
+      return <ProjectPage project={route.project} projects={projects} />;
     case "notFound":
       return <NotFound />;
   }
@@ -28,8 +37,8 @@ function Page({ route, projects }: { route: Route; projects: Project[] }) {
 function App({ initialPath }: { initialPath: string }) {
   const location = useRouterLocation(initialPath);
   usePageTransition(location);
-  const { data: projects = [] } = useApi(urls.projects, parseProjects);
-  const route = matchRoute(location.path);
+  const { data: projects = savedProjects, reload } = useApi(urls.projects, parseProjects);
+  const route = matchRoute(location.path, projects);
 
   //tabIndex needs to be set to -1 to allow programmatic focus without affecting tab order
   //investigate if this can be done in a better manner
@@ -38,7 +47,7 @@ function App({ initialPath }: { initialPath: string }) {
       <Backdrop path={location.path}>
         <Header />
         <main tabIndex={-1}>
-          <Page route={route} projects={projects} />
+          <Page route={route} projects={projects} onProjectsChange={reload} />
         </main>
       </Backdrop>
     </>

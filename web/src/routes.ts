@@ -1,14 +1,12 @@
-//import type { Project } from './api/contract'
+import type { Project } from "@/api/contract";
 
-export type Route = { page: "home" } | { page: "admin" } | { page: "project"; id: string } | { page: "notFound" };
+export type Route = { page: "home" } | { page: "admin" } | { page: "project"; project: Project } | { page: "notFound" };
 
-export function matchRoute(path: string /*, projects: Project[]*/): Route {
-  const cleanPath = path.replace(/\/+$/, "") || "/"; //this is a testable unit of code so we should extract to fn and setup unit tests
+export function matchRoute(path: string, projects: Project[]): Route {
+  const cleanPath = path.replace(/\/+$/, "") || "/";
   if (cleanPath === "/") return { page: "home" };
   if (cleanPath === "/admin") return { page: "admin" };
 
-  const id = cleanPath.match(/^\/projects\/([^/]+)$/)?.[1]; //temp
-  if (id) return { page: "project", id };
-
-  return { page: "notFound" };
+  const project = projects.find(({ slug }) => cleanPath === `/projects/${slug}`);
+  return project ? { page: "project", project } : { page: "notFound" };
 }

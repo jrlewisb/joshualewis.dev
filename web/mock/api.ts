@@ -1,11 +1,11 @@
 import type { IncomingMessage } from "node:http";
 import type { Plugin } from "vite";
-import type { AdminProject, Message, Project, ProjectInput } from "../src/api/contract.ts";
+import type { AdminProject, Project, ProjectInput } from "../src/api/contract.ts";
 
 /*
  * A stand-in for the API that only exists in the dev server, so it can't reach a build.
  * It keeps everything in memory, and the admin password is "dev". It follows docs/api.md,
- * but has no rate limits, checks less, and only turns Markdown into headings and paragraphs.
+ * but has no rate limits and checks less.
  * Load a page with ?mock=slow or ?mock=fail to see those cases.
  */
 type Reply = { status: number; json?: unknown; cookie?: string };
@@ -38,20 +38,11 @@ let projects: AdminProject[] = [
     order: 2,
   },
 ];
-let messages: Message[] = [
-  { id: 3, email: "name@example.com", message: "Lorem ipsum dolor sit amet.", receivedAt: DATE },
-];
 
 const inOrder = () => projects.toSorted((a, b) => a.order - b.order);
 
 function toPublic({ slug, title, summary, body, isPublic, repo }: AdminProject): Project {
-  const bodyHtml = body
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .split(/\n{2,}/)
-    .map((block) => (block.startsWith("## ") ? `<h2>${block.slice(3)}</h2>` : `<p>${block}</p>`))
-    .join("\n");
-  const shared = { slug, title, summary, bodyHtml };
+  const shared = { slug, title, summary, body };
   if (!isPublic || repo === null) return { ...shared, isPublic: false };
   const stats = { version: "v0.0.0", stars: 1234, forks: 56, updatedAt: DATE, syncedAt: DATE };
   return { ...shared, isPublic: true, repo, stats };
@@ -74,11 +65,9 @@ function answer(method: string, path: string, body: unknown, isAdmin: boolean): 
   switch (`${method} ${path}`) {
     case "GET /projects":
       return { status: 200, json: inOrder().map(toPublic) };
-    case "POST /messages": {
-      const id = nextId++;
-      messages = [{ ...(body as Message), id, receivedAt: new Date().toISOString() }, ...messages];
-      return { status: 201, json: { id } };
-    }
+    case "POST /messages":
+      console.log("email to Josh", body);
+      return { status: 201, json: { id: nextId++ } };
     case "POST /client-errors":
       console.log("client error", body);
       return { status: 204 };
@@ -102,11 +91,6 @@ function answer(method: string, path: string, body: unknown, isAdmin: boolean): 
       return projects.some((project) => project.id === id) ? saveProject(id, body as ProjectInput) : { status: 404 };
     case "DELETE /admin/projects":
       projects = projects.filter((project) => project.id !== id);
-      return { status: 204 };
-    case "GET /admin/messages":
-      return { status: 200, json: messages };
-    case "DELETE /admin/messages":
-      messages = messages.filter((message) => message.id !== id);
       return { status: 204 };
   }
   return { status: 404 };

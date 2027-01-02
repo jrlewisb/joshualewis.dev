@@ -9,7 +9,6 @@ export const urls = {
   clientErrors: "/api/client-errors",
   adminSession: "/api/admin/session",
   adminProjects: "/api/admin/projects",
-  adminMessages: "/api/admin/messages",
 };
 
 export type Stats = {
@@ -24,7 +23,7 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
-  bodyHtml: string;
+  body: string; // Markdown
 } & ({ isPublic: true; repo: string; stats: Stats | null } | { isPublic: false });
 
 export type NewMessage = { email: string; message: string };
@@ -42,14 +41,11 @@ export type ProjectInput = {
 };
 export type AdminProject = ProjectInput & { id: number };
 
-export type Message = NewMessage & { id: number; receivedAt: string };
-
 // Skips bad entries, so one broken project doesn't blank the others.
 export const parseProjects = (json: unknown) => list(json).filter(isProject);
 export const parseAdminProjects = (json: unknown) => list(json).filter(isAdminProject);
-export const parseMessages = (json: unknown) => list(json).filter(isMessage);
 
-// Proof that a message was saved. A badly set up proxy can answer 200 without the API ever seeing it.
+// Proof that the API accepted a message. A badly set up proxy can answer 200 without the API ever seeing it.
 export const isSavedMessage = (json: unknown) => isObject(json) && Number.isFinite(json.id);
 
 function list(json: unknown): unknown[] {
@@ -58,7 +54,7 @@ function list(json: unknown): unknown[] {
 }
 
 function isProject(value: unknown): value is Project {
-  if (!isObject(value) || !hasText(value, ["slug", "title", "summary", "bodyHtml"])) return false;
+  if (!isObject(value) || !hasText(value, ["slug", "title", "summary", "body"])) return false;
   if (!/^[a-z0-9-]+$/.test(String(value.slug))) return false;
   if (value.isPublic === false) return true;
   return value.isPublic === true && isHttps(value.repo) && (value.stats === null || isStats(value.stats));
@@ -83,12 +79,6 @@ function isAdminProject(value: unknown): value is AdminProject {
     (value.repo === null || typeof value.repo === "string") &&
     Number.isFinite(value.order) &&
     Number.isFinite(value.id)
-  );
-}
-
-function isMessage(value: unknown): value is Message {
-  return (
-    isObject(value) && hasText(value, ["email", "message"]) && isDate(value.receivedAt) && Number.isFinite(value.id)
   );
 }
 

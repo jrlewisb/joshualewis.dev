@@ -1,0 +1,53 @@
+.writeUp {
+  max-width: 42em;
+  overflow-wrap: break-word;
+}
+
+.writeUp > :first-child {
+  margin-top: 0;
+}
+
+.writeUp h2,
+.writeUp h3 {
+  margin: 1.4em 0 0.5em;
+  font-weight: 800;
+  font-size: clamp(32px, 3.2vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.writeUp h3 {
+  font-size: clamp(23px, 2.2vw, 31px);
+}
+
+.writeUp p,
+.writeUp ul,
+.writeUp ol {
+  margin: 0 0 1.1em;
+}
+
+.writeUp code {
+  padding: 0.1em 0.3em;
+  background: var(--panel);
+  font: 500 0.86em/1.6 var(--mono);
+}
+
+/* Long lines wrap, so code never needs its own sideways scrolling. */
+.writeUp pre {
+  margin: 0 0 1.4em;
+  padding: 20px 24px;
+  background: var(--panel-ink);
+  color: var(--paper);
+  white-space: pre-wrap;
+}
+
+.writeUp pre code {
+  padding: 0;
+  background: none;
+}
+
+.writeUp img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

@@ -40,16 +40,6 @@
   overflow-wrap: anywhere;
 }
 
-.list p {
-  margin: 6px 0 0;
-}
-
-.list .message {
-  max-width: 42em;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
 .section button {
   padding: 10px 22px;
   border: 0;

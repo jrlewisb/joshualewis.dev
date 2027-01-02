@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "lorem-ipsum",
+    "title": "Dolor sit amet",
+    "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    "body": "## Lorem ipsum\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation `ullamco laboris` nisi ut aliquip.\n\n- Duis aute irure dolor\n- In reprehenderit in voluptate\n- Velit esse cillum dolore\n\n## Excepteur sint\n\nExcepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\n```ts\nconst lorem = 'ipsum'\n```",
+    "isPublic": true,
+    "repo": "https://github.com/jrlewisb/placeholder",
+    "stats": null
+  },
+  {
+    "slug": "consectetur",
+    "title": "Consectetur",
+    "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    "body": "## Lorem ipsum\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "isPublic": false
+  }
+]

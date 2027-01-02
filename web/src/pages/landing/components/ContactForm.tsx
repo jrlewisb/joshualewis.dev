@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { isSavedMessage, MAX_EMAIL, MAX_MESSAGE, urls, type NewMessage } from "@/api/contract";
 import { ApiError, request } from "@/api/request";
 import { site } from "@/site";
@@ -22,7 +22,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("editing");
   const [problems, setProblems] = useState<string[]>([]);
 
-  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
     const email = String(new FormData(e.currentTarget).get("email"));

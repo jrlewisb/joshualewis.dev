@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { urls, type AdminProject, type ProjectInput } from "@/api/contract";
 import { ApiError, request } from "@/api/request";
 import { Folder } from "@/components/common/Folder";
@@ -14,7 +14,7 @@ type ProjectEditorProps = {
 export function ProjectEditor({ project, nextOrder, onSaved, onCancel }: ProjectEditorProps) {
   const [problem, setProblem] = useState("");
 
-  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setProblem("");
     try {
