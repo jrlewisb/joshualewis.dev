@@ -1,0 +1,9 @@
+.page {
+  padding: 40px var(--gutter) 96px;
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding-top: 24px;
+  }
+}

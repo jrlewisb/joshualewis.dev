@@ -1,0 +1,25 @@
+.page {
+  padding: 40px var(--gutter) 96px;
+}
+
+.logOut {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.logOut:hover {
+  text-decoration-thickness: 3px;
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding-top: 24px;
+  }
+}
